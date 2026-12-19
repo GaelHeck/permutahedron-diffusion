@@ -1,0 +1,64 @@
+dataset: mnist
+n: 52
+method: permutahedron
+data:
+  split_seed: 43
+  eval_seed: 827361
+  validation_images: 5000
+cnn:
+  second_pool: true
+  input_channels: 1
+  channels:
+  - 32
+  - 64
+  kernels:
+  - 5
+  - 5
+  padding:
+  - 2
+  - 2
+width: 512
+time_dim: 256
+ff_dim: 2048
+layers: 7
+heads: 8
+dropout: 0.1
+target: vertex
+positional: false
+input_drop: false
+beta_min: 0.1
+beta_max: 20.0
+t_min: 0.001
+scale: 1.0
+# Both solvers run at each evaluation. Only sampler selects the checkpoint.
+sampler: em
+second_time: 0.98
+ddim_steps: 2
+em_steps: 100
+bf16: true
+train:
+  seeds:
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  epochs: 500
+  batch_size: 512
+  steps_per_epoch: 500
+  lr: 0.0001
+  schedule: cosine
+  warmup: 1500
+  weight_decay: 0.01
+  beta1: 0.9
+  beta2: 0.98
+  eps: 1.0e-09
+  clip: 1.0
+  ema: 0.995
+  validate_every: 25
+  save_every: 5
+eval:
+  batch_size: 8
+  validation_examples: 2560
+  test_examples: 10000
+  selection: exact_strict

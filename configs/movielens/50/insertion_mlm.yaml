@@ -1,0 +1,60 @@
+dataset: movielens
+n: 50
+method: insertion_mlm
+data:
+  split_seed: 0
+  dev_seed: 864
+  dev_users: 5000
+  eval_seed: 827361
+  num_movies: 1000
+  min_movie_ratings: 1000
+  prefixes:
+  - 1
+  - 5
+  - 10
+  - 25
+  top_k:
+  - 2
+  - 16
+  - 32
+  - 48
+  - 50
+  encoding: insertion_tokens
+cnn: null
+width: 256
+time_dim: 0
+ff_dim: 1104
+layers: 10
+heads: 8
+dropout: 0.05
+mode: mlm
+coding: insertion
+strategy: sample
+nfe: 1
+bf16: true
+train:
+  seeds:
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  epochs: 500
+  batch_size: 512
+  steps_per_epoch: 1000
+  lr: 0.0003
+  schedule: constant
+  warmup: 0
+  weight_decay: 0.01
+  beta1: 0.9
+  beta2: 0.98
+  eps: 1.0e-09
+  clip: 1.0
+  ema: 0.995
+  validate_every: 25
+  save_every: 5
+eval:
+  batch_size: 64
+  validation_examples: 1536
+  test_examples: 5120
+  selection: ndcg

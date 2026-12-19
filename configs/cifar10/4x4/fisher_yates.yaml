@@ -1,0 +1,59 @@
+dataset: cifar10
+n: 16
+method: fisher_yates
+data:
+  split_seed: 43
+  eval_seed: 827361
+  validation_images: 5000
+cnn:
+  second_pool: false
+  input_channels: 3
+  channels:
+  - 32
+  - 64
+  kernels:
+  - 3
+  - 5
+  padding:
+  - 1
+  - 1
+width: 128
+time_dim: 128
+ff_dim: 552
+layers: 7
+heads: 8
+dropout: 0.1
+mode: mlm
+coding: fisher_yates
+inverse: false
+aligned: false
+visual_position_scale: 1
+strategy: greedy
+nfe: 1
+bf16: true
+train:
+  seeds:
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  epochs: 500
+  batch_size: 512
+  steps_per_epoch: 352
+  lr: 0.0003
+  schedule: cosine
+  warmup: 1056
+  weight_decay: 0.01
+  beta1: 0.9
+  beta2: 0.98
+  eps: 1.0e-09
+  clip: 1.0
+  ema: 0.995
+  validate_every: 100
+  save_every: 5
+eval:
+  batch_size: 64
+  validation_examples: 5000
+  test_examples: 10000
+  selection: exact_strict
