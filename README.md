@@ -80,4 +80,4 @@ In `test.json`, `metrics.by_weights.ema` and `metrics.by_weights.raw` separate t
 
 ## Pretrained models
 
-Download the pretrained models from [Google Drive]().
+Download the pretrained models from [Google Drive](https://drive.google.com/file/d/1PCANtmNA4cIutTXLeo9uSWLiiPX_p3nz/view?usp=sharing).
